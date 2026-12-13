@@ -30,6 +30,11 @@ def main():
         photo, (int(photo.get_width() * scale), int(photo.get_height() * scale))
     )
 
+    font = pygame.font.SysFont(None, 28)
+    hint_text = font.render("Hold ESC to exit", True, (255, 255, 255))
+    hint_bg = pygame.Surface(hint_text.get_size()).convert_alpha()
+    hint_bg.fill((0, 0, 0, 0))
+
     clock = pygame.time.Clock()
     angle = 0.0
     esc_down_since = None
@@ -57,6 +62,16 @@ def main():
         rotated = pygame.transform.rotozoom(photo, angle, 1.0)
         screen.fill((0, 0, 0))
         screen.blit(rotated, rotated.get_rect(center=(w // 2, h // 2)))
+
+        # On-screen reminder of how to exit, always visible
+        margin = 16
+        hint_rect = hint_text.get_rect(bottomright=(w - margin, h - margin))
+        pad = 8
+        box = pygame.Surface((hint_rect.width + pad * 2, hint_rect.height + pad * 2), pygame.SRCALPHA)
+        box.fill((0, 0, 0, 140))
+        screen.blit(box, (hint_rect.left - pad, hint_rect.top - pad))
+        screen.blit(hint_text, hint_rect)
+
         pygame.display.flip()
 
     pygame.quit()
